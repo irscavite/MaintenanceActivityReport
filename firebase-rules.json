@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "maintenanceActivityV1": {
+      ".read": "auth != null && root.child('maintenanceStaff').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('maintenanceStaff').child(auth.uid).val() === true"
+    },
+    "maintenanceStaff": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

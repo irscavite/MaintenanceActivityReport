@@ -1,0 +1,18 @@
+MAINTENANCE ACTIVITY WEB APP
+
+1. Open index.html using Chrome or Edge. Demo mode opens the original Excel sample (Nov 23–29, 2026). Demo data is browser-local only.
+2. In Firebase Console, select the maintenanceactivity project.
+3. Authentication > Sign-in method: enable Email/Password. Authentication > Users: create a staff user. Copy that user's UID.
+4. Realtime Database > Rules: merge the rules from firebase-rules.json into existing rules (if this database is new, you can use the entire file). Do not leave parent .read/.write permissions public or broader than intended, because parent rules override restrictions below them. Publish.
+5. Realtime Database > Data: create maintenanceStaff, then inside it create a child whose key is the staff user's UID and whose value is boolean true (not the string "true"). Repeat for each authorized staff member. Do not overwrite the database root or unrelated data.
+6. Project settings > General: get the Web API Key for this project (register a Web app if needed). The database URL is already configured in the app.
+7. Open index.html > CONNECT FIREBASE. Enter the API key and staff email/password. The app keeps the token in memory and remembers the API key only. Reconnect after reloading.
+8. If the Firebase database is empty, click IMPORT EXCEL SAMPLE to upload the original employee and seven activities. Or add employees manually. Select the required week, then SAVE REPORT. Reports are stored under maintenanceActivityV1/reports/<employee-id>/<Monday date>.
+9. Optional: serve the HTML via a local web server or deploy it to a static HTTPS host for access from other computers. No build step is required.
+
+NOTES
+- Firebase rules use a manually managed staff UID allowlist. All allowed staff can read and edit the shared reports. This version has no separate supervisor/approver roles.
+- Daily checkmarks indicate daily work completion. A task counts as completed in the dashboard if the Done checkbox is selected or an actual completion date is entered. The original Excel row with weekly remark Done is imported as completed.
+- Save is explicit, not automatic. Firebase conditional writes check the version of a loaded report to prevent accidentally overwriting simultaneous edits. Reload to get other users' changes.
+- CSV export opens in Excel; it is not a native XLSX workbook. Print report uses the browser's print dialog.
+- No live Firebase database was accessed or changed during development. Authentication and deployment must be verified after setup.
